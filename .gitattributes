@@ -1,0 +1,13 @@
+* text=auto
+*.cs text eol=lf
+*.asmdef text eol=lf
+*.hlsl text eol=lf
+*.shader text eol=lf
+*.jslib text eol=lf
+*.js text eol=lf
+*.py text eol=lf
+*.md text eol=lf
+*.png binary
+*.jpg binary
+*.mp4 binary
+*.bat text eol=crlf
