@@ -1,0 +1,4 @@
+<linker>
+  <!-- WebGL strips engine code: keep physics (colliders on the actor and the room). -->
+  <assembly fullname="UnityEngine.PhysicsModule" preserve="all"/>
+</linker>

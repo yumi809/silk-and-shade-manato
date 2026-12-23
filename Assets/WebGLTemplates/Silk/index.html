@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+    <meta name="theme-color" content="#1c1620">
+    <title>{{{ PRODUCT_NAME }}}</title>
+    <link rel="icon" href="data:,">
+    <style>
+      html, body { margin: 0; width: 100%; height: 100%; overflow: hidden; background: #1c1620; overscroll-behavior: none; }
+      #game { position: fixed; inset: 0; width: 100%; height: 100%; display: block; outline: none;
+              touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+      #loading { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
+                 gap: 16px; padding: 0 24px; background: #1c1620; color: #f3e6dc; font: 16px/1.4 system-ui, sans-serif; text-align: center; }
+      #track { width: min(260px, 70vw); height: 4px; border-radius: 2px; background: #45343f; overflow: hidden; }
+      #bar { width: 100%; height: 100%; background: #d9736b; transform: scaleX(0); transform-origin: left; transition: transform .2s; }
+      #loading[hidden] { display: none; }
+    </style>
+  </head>
+  <body>
+    <canvas id="game" tabindex="-1"></canvas>
+    <div id="loading" role="status"><div id="track"><div id="bar"></div></div><div id="text">Loading…</div></div>
+    <script src="Build/{{{ LOADER_FILENAME }}}"></script>
+    <script>
+      const canvas = document.getElementById("game"), loading = document.getElementById("loading");
+      const bar = document.getElementById("bar"), text = document.getElementById("text");
+      // Progress and errors go to the home server's log, to see where a phone stops.
+      const report = message => { try { navigator.sendBeacon("report", String(message).slice(0, 600)); } catch (e) {} };
+      const fail = message => { loading.hidden = false; text.textContent = "Could not start: " + message; report("FAIL " + message); };
+      const probe = document.createElement("canvas").getContext("webgl2");
+      const chip = probe && probe.getExtension("WEBGL_debug_renderer_info");
+      report("open webgl2=" + !!probe + " chip=" + (chip ? probe.getParameter(chip.UNMASKED_RENDERER_WEBGL) : "?") + " astc=" + !!(probe && probe.getExtension("WEBGL_compressed_texture_astc")) +
+        " memory=" + navigator.deviceMemory + " size=" + innerWidth + "x" + innerHeight + "@" + devicePixelRatio);
+      if (probe && probe.getExtension("WEBGL_lose_context")) probe.getExtension("WEBGL_lose_context").loseContext();
+      addEventListener("error", e => report("error " + e.message + " " + (e.filename || "").split("/").pop() + ":" + e.lineno));
+      addEventListener("unhandledrejection", e => report("rejection " + e.reason));
+      addEventListener("pagehide", () => report("left at " + stage + "%"));
+      // A phone closes the graphics of a page left in the background: start again when
+      // the person is back. Only a second loss in front of their eyes is a real shortage.
+      let lost = false;
+      const again = () => { if (lost && !document.hidden) location.reload(); };
+      document.addEventListener("visibilitychange", again);
+      canvas.addEventListener("webglcontextlost", () => {
+        lost = true;
+        report("graphics lost, hidden=" + document.hidden);
+        const last = +sessionStorage.getItem("lost") || 0;
+        sessionStorage.setItem("lost", Date.now());
+        if (!document.hidden && Date.now() - last < 120000) { lost = false; fail("the phone ran out of memory. Close other tabs and reload the page."); }
+        else setTimeout(again, 500);
+      });
+      // Real smoothness on this device, a few times over the first minute: frames per
+      // second and how much of a frame the processor takes (the rest is the graphics chip).
+      let busy = 0;
+      const nextFrame = window.requestAnimationFrame.bind(window);
+      window.requestAnimationFrame = step => nextFrame(now => {
+        const from = performance.now(); step(now); busy += performance.now() - from;
+      });
+      const pace = times => setTimeout(() => {
+        let frames = 0, slow = 0, from = performance.now(), last = from;
+        busy = 0;
+        const tick = now => {
+          frames++; if (now - last > 50) slow++; last = now;
+          if (now - from < 5000) return nextFrame(tick);
+          report("fps " + Math.round(frames * 1000 / (now - from)) + " cpu " + (busy / frames).toFixed(1) +
+            "ms slow " + slow + " canvas " + canvas.width + "x" + canvas.height);
+          if (times > 1) pace(times - 1);
+        };
+        nextFrame(tick);
+      }, 5000);
+      // What the game says about its own quality steps.
+      const say = console.log;
+      console.log = (...a) => { say(...a); const t = String(a[0]); if (t.includes("MobileQuality")) report(t.split("\n")[0].slice(0, 160)); };
+      let stage = 0;
+      canvas.addEventListener("contextmenu", e => e.preventDefault());
+      createUnityInstance(canvas, {
+        dataUrl: "Build/{{{ DATA_FILENAME }}}",
+        frameworkUrl: "Build/{{{ FRAMEWORK_FILENAME }}}",
+        codeUrl: "Build/{{{ CODE_FILENAME }}}",
+        streamingAssetsUrl: "StreamingAssets",
+        companyName: {{{ JSON.stringify(COMPANY_NAME) }}},
+        productName: {{{ JSON.stringify(PRODUCT_NAME) }}},
+        productVersion: {{{ JSON.stringify(PRODUCT_VERSION) }}},
+        // Phones report 3x and more; past 2.5x the eye sees no difference.
+        devicePixelRatio: Math.min(window.devicePixelRatio || 1, 2.5),
+        showBanner: (message, type) => { if (type === "error") fail(message); else console.warn(message); }
+      }, progress => {
+        bar.style.transform = "scaleX(" + progress + ")";
+        if (Math.floor(progress * 10) * 10 > stage) report("progress " + (stage = Math.floor(progress * 10) * 10));
+        text.textContent = progress < .9 ? "Loading… " + Math.round(progress / .9 * 100) + "%" : "Starting… this can take up to a minute, keep the page open";
+      }).then(() => { loading.hidden = true; report("started"); pace(5); }).catch(fail);
+    </script>
+  </body>
+</html>
