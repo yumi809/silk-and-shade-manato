@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Silk &amp; Shade: free live wallpapers</title>
+<meta name="description" content="Free live wallpapers for PC, laptop and phone: Sunday, Phainon, Mydei, Wriothesley, Neuvillette and more. One click, no sign-up.">
+<meta property="og:title" content="Free live wallpapers: Sunday, Phainon, Mydei, Wriothesley and more">
+<meta property="og:description" content="1440p 60 fps loops for PC and laptop, plus phone versions. One click, no sign-up.">
+<meta property="og:type" content="website"><meta property="og:url" content="https://yumi809.github.io/silk-and-shade-manato/wallpapers.html">
+<meta property="og:image" content="https://yumi809.github.io/silk-and-shade-manato/wallpapers/Sunday.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="app-192.png"><link rel="apple-touch-icon" href="app-192.png"><link rel="manifest" href="app.webmanifest">
+<meta name="theme-color" content="#120f20">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#120f20;color:#f3f0ff;font:16px/1.5 "Segoe UI",system-ui,Roboto,sans-serif}
+main{max-width:1240px;margin:auto;padding:clamp(20px,4vw,48px) 16px 64px}
+h1{margin:0 0 6px;font-size:clamp(28px,5vw,46px);line-height:1.1;text-wrap:balance}p{margin:0 0 18px;color:#c9c2e4;max-width:64ch}
+nav{display:flex;flex-wrap:wrap;gap:10px;margin:20px 0 30px}
+a,button{font-weight:600;font-size:15px;line-height:1.1;font-family:inherit;color:#fff;text-decoration:none;cursor:pointer}
+nav a,nav button{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border:1px solid #ffffff2e;border-radius:23px;background:#ffffff14}
+nav a.main{background:#ffd98f;border-color:#ffd98f;color:#1a1426}a:hover,button:hover{filter:brightness(1.12)}:focus-visible{outline:3px solid #ffd98f;outline-offset:2px}
+#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:18px}
+article{background:#1d1831;border-radius:16px;overflow:hidden}video{display:block;width:100%;aspect-ratio:16/9;background:#0b0915}
+article div{padding:12px 14px 14px}h2{margin:0 0 10px;font-size:19px}
+.get{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:0}.get a{display:flex;align-items:center;justify-content:center;min-height:44px;padding:0 8px;text-align:center;border-radius:10px;background:#ffffff14;font-size:14px;line-height:1.15}.get a:first-child{background:#ffd98f;color:#1a1426}
+section{margin-top:40px}h3{margin:0 0 6px;font-size:20px}ul{margin:0;padding-left:20px;color:#c9c2e4;max-width:70ch}li{margin:6px 0}li a{text-decoration:underline}
+footer{margin-top:36px;font-size:13px;color:#9a92ba}
+</style>
+</head>
+<body><main>
+<h1 data-t="title"></h1><p data-t="lead"></p>
+<nav><a class="main" id="all" data-t="all"></a><a href="./" data-t="play"></a><button id="app" data-t="app"></button><button id="lang"></button></nav>
+<p id="how" hidden data-t="how"></p>
+<div id="grid"></div>
+<section><h3 data-t="setup"></h3><ul><li data-t="pc"></li><li data-t="touch"></li><li data-t="phone"></li></ul></section>
+<footer data-t="foot"></footer>
+</main>
+<script>
+const HEROES={Sunday:'Сандэй',Phainon:'Фаенон',Mydei:'Мидей',Wriothesley:'Ризли',Neuvillette:'Нёвиллет',Zhongli:'Чжун Ли',Childe:'Чайльд',Diluc:'Дилюк',Kaveh:'Кавех',Alhaitham:'аль-Хайтам',Itto:'Итто',Flins:'Флинс',Gallagher:'Галлахер',Manato:'Манато'};
+const FILES='https://github.com/yumi809/silk-and-shade-manato/releases/download/wallpapers/';
+const PLAY='https://yumi809.github.io/silk-and-shade-manato/?wall#Sunday';
+const TEXT={
+en:{title:'Free live wallpapers',lead:'They breathe and blink on your desktop. 2560×1440, 60 fps, seamless loop. Click a button and the file downloads right away.',all:'Download all (ZIP)',play:'Play with them',app:'Install the game as an app',how:'Open your browser menu and choose “Install app” or “Add to Home Screen”.',
+live:'PC live (MP4)',pc_:'PC picture',plive:'Phone live (MP4)',phone_:'Phone picture',setup:'How to set them',
+pc:'<b>PC and laptop, live:</b> install the free app Lively Wallpaper from the Microsoft Store and drag the MP4 onto it. The MP4 also works in Wallpaper Engine.',
+touch:'<b>One you can pet:</b> in Lively Wallpaper add this address instead of a file: <a href="'+PLAY+'">'+PLAY+'</a>. Change the name at the end to pick another character.',
+phone:'<b>Phone:</b> save the picture and set it as usual. For the live version use any app that sets a video as wallpaper.',foot:'Fan-made and free. Characters belong to HoYoverse.',other:'RU'},
+ru:{title:'Бесплатные живые обои',lead:'Они дышат и моргают прямо на рабочем столе. 2560×1440, 60 кадров, петля без шва. Нажми кнопку, и файл сразу скачается.',all:'Скачать все (ZIP)',play:'Поиграть с ними',app:'Установить игру как приложение',how:'Открой меню браузера и выбери «Установить приложение» или «На экран Домой».',
+live:'ПК, живые (MP4)',pc_:'ПК, картинка',plive:'Телефон, живые (MP4)',phone_:'Телефон, картинка',setup:'Как поставить',
+pc:'<b>ПК и ноутбук, живые:</b> поставь бесплатную программу Lively Wallpaper из Microsoft Store и перетащи на неё MP4. В Wallpaper Engine файл тоже работает.',
+touch:'<b>Которого можно погладить:</b> в Lively Wallpaper добавь вместо файла этот адрес: <a href="'+PLAY+'">'+PLAY+'</a>. Имя в конце можно поменять на другого героя.',
+phone:'<b>Телефон:</b> сохрани картинку и поставь как обычно. Для живых подойдёт любая программа, которая ставит видео на обои.',foot:'Сделано фанатами, бесплатно. Персонажи принадлежат HoYoverse.',other:'EN'}};
+const $=id=>document.getElementById(id),query=new URLSearchParams(location.search);
+let lang=query.has('ru')?'ru':query.has('en')?'en':/^(ru|uk|be)/.test(navigator.language)?'ru':'en',ask=null;
+$('all').href=FILES+'silk-and-shade-wallpapers.zip';
+const seen=new IntersectionObserver(list=>{for(const e of list)e.isIntersecting?e.target.play().catch(()=>{}):e.target.pause()},{threshold:.4});
+for(const id of Object.keys(HEROES)){
+  const card=document.createElement('article');
+  card.innerHTML=`<video muted loop playsinline preload="none" poster="wallpapers/${id}.jpg" src="wallpapers/${id}.mp4" aria-label="${id}"></video><div><h2 data-hero="${id}"></h2><div class="get">`+
+    [['live',`${id}-PC-live.mp4`],['pc_',`${id}-PC.jpg`],['plive',`${id}-Phone-live.mp4`],['phone_',`${id}-Phone.jpg`]].map(([k,f])=>`<a href="${FILES+f}" data-t="${k}"></a>`).join('')+'</div></div>';
+  $('grid').append(card);seen.observe(card.firstChild);
+}
+function words(){document.documentElement.lang=lang;for(const n of document.querySelectorAll('[data-t]'))n.innerHTML=TEXT[lang][n.dataset.t];for(const n of document.querySelectorAll('[data-hero]'))n.textContent=lang==='ru'?HEROES[n.dataset.hero]:n.dataset.hero;$('lang').textContent=TEXT[lang].other}
+$('lang').onclick=()=>{lang=lang==='ru'?'en':'ru';words()};
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();ask=e});
+$('app').onclick=()=>{if(ask){ask.prompt();ask=null}else $('how').hidden=false};
+words();
+if(location.hostname==='yumi809.github.io')new Image().src='https://silk-and-shade.goatcounter.com/count?'+new URLSearchParams({p:location.pathname,t:document.title,r:document.referrer,s:[screen.width,screen.height,devicePixelRatio].join(),rnd:Math.random().toString(36).slice(2)});
+</script></body></html>
