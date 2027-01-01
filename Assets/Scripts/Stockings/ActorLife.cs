@@ -110,7 +110,7 @@ public sealed class ActorLife : MonoBehaviour
     public void Pat(Vector2 delta)
     {
         if (!patting) return;
-        tiltSpeed += Mathf.Clamp(delta.x, -40, 40) * .9f;
+        tiltSpeed = Mathf.Clamp(tiltSpeed + Mathf.Clamp(delta.x, -40, 40) * .9f, -64f, 64f);
         reactionLeft = Mathf.Max(reactionLeft, 1.4f);
         // Every stroke of the hand: a heart, a wag, the ears give a little.
         patTravel += delta.magnitude;
@@ -354,6 +354,20 @@ public sealed class ActorLife : MonoBehaviour
         }
     }
 
+    // Exact underdamped spring for the two head reactions.
+    // Constants below satisfy stiffness > damping^2 / 4.
+    static void Relax(ref float angle, ref float speed, float stiffness, float damping, float dt)
+    {
+        float decay = damping * .5f;
+        float frequency = Mathf.Sqrt(stiffness - decay * decay);
+        float c = Mathf.Cos(frequency * dt);
+        float s = Mathf.Sin(frequency * dt) / frequency;
+        float gain = Mathf.Exp(-decay * dt);
+        float start = angle;
+        angle = gain * (start * c + (speed + decay * start) * s);
+        speed = gain * (speed * c - (stiffness * start + decay * speed) * s);
+    }
+
     void Body(float dt)
     {
         // ActorPoses rewrites these bones every frame; without it offsets would pile up.
@@ -376,10 +390,8 @@ public sealed class ActorLife : MonoBehaviour
         poses.HoldKnees(1, 1 - armWeight);
 
         // Flinch (pitch back) and pat tilt springs.
-        flinchSpeed += (-flinch * 90 - flinchSpeed * 11) * dt;
-        flinch += flinchSpeed * dt;
-        tiltSpeed += (-tilt * 60 - tiltSpeed * 7) * dt;
-        tilt += tiltSpeed * dt;
+        Relax(ref flinch, ref flinchSpeed, 90f, 11f, dt);
+        Relax(ref tilt, ref tiltSpeed, 60f, 7f, dt);
 
         // Gaze toward the pointer (or the camera), split between neck and eyes.
         var cam = Camera.main;
