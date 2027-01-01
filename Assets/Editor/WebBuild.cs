@@ -132,7 +132,7 @@ public static class WebBuild
     }
 
     // WebGL-only texture overrides: the room's textures small (seen from
-    // metres away), his own sharp but compressed. Desktop settings untouched.
+    // metres away), uncompressed actor color and face maps. Desktop settings untouched.
     static void Lighten()
     {
         int changed = 0;
@@ -145,8 +145,10 @@ public static class WebBuild
             if (!(AssetImporter.GetAtPath(path) is TextureImporter importer)) continue;
             bool room = path.Contains("/RandomPlay/");
             var settings = importer.GetPlatformTextureSettings("WebGL");
-            int size = room ? 512 : 2048;
-            var format = room ? TextureImporterFormat.ASTC_6x6 : TextureImporterFormat.ASTC_4x4;
+            string key = Path.GetFileNameWithoutExtension(path).ToLowerInvariant();
+            bool detail = !room && (key.Contains("face") || key.Contains("diffuse") || key.Contains("albedo"));
+            int size = room ? 512 : detail ? 4096 : 2048;
+            var format = detail ? TextureImporterFormat.RGBA32 : room ? TextureImporterFormat.ASTC_6x6 : TextureImporterFormat.ASTC_4x4;
             if (settings.overridden && settings.maxTextureSize == size && settings.format == format) continue;
             settings.overridden = true;
             settings.maxTextureSize = size;
