@@ -20,6 +20,11 @@ Men from Genshin Impact, Honkai: Star Rail and Zenless Zone Zero who breathe, bl
 
 ## Try it in the browser
 
+The browser gallery plays recorded clips. Double-tap the head, cheek, shoulder or torso for a reply. Three quick head taps trigger the signature gesture when available. Open the wardrobe to switch costumes or toggle a cape on supported outfits.
+
+The separate Unity project runs live animation, facial morphs and mesh-aware wrist correction. Changing a Unity script does not regenerate the published clips.
+
+
 Open **[the page](https://yumi809.github.io/silk-and-shade-manato/?en)** on a phone or a computer. It starts right away, there is nothing to install. The tabs at the top switch between the games, the portraits between the characters.
 
 - **Touch.** Press and rub the head, cheeks, chest, shoulders or arms. Everyone has his own answers

@@ -1,4 +1,8 @@
-# Silk & Shade: Манато
+# Aster Atelier
+
+В браузере доступны 56 записей с учётом костюмов. Дважды коснись лица, головы, плеча или торса для реплики. Три быстрых касания головы запускают фирменный жест, если он записан для выбранного образа. В гардеробе можно сменить костюм или переключить плащ, если у героя есть такой вариант.
+
+Сайт воспроизводит заранее записанные ролики. Физика ткани, коррекция кистей и мимика в реальном времени работают в локальной версии Unity.
 
 [English](../../README.md) · **Русский**
 
@@ -77,7 +81,7 @@
 
 1. В Unity Hub нажми **Add** и выбери папку проекта. Первый раз она открывается долго
 2. Вверху выбери **Tools → Stockings → Create wardrobe presets**
-3. Потом **Tools → Silk and Shade → Bake local characters**
+3. Потом **Tools → Aster Atelier → Bake local characters**
 4. Нажми **▶ Play** вверху по центру
 
 ## Герои Геншина
@@ -88,7 +92,7 @@
 
 1. Скачай модель нужного героя: [официальный список моделей Genshin Impact](https://www.bilibili.com/opus/710903150226178054). Распакуй архив
 2. Перетащи его файл `.pmx` на **`prepare_model.bat`**. Имя файла не меняй, по нему узнаётся герой
-3. В Unity снова выбери **Tools → Silk and Shade → Bake local characters** и нажми **▶ Play**. Портреты появятся вверху
+3. В Unity снова выбери **Tools → Aster Atelier → Bake local characters** и нажми **▶ Play**. Портреты появятся вверху
 
 | Герой | Файл | Герой | Файл |
 |---|---|---|---|
@@ -107,7 +111,7 @@
 Телефон и компьютер должны быть в одной сети Wi-Fi.
 
 1. В Unity добавь модуль **WebGL Build Support** (Unity Hub → Installs → Add modules)
-2. Выбери **Tools → Silk and Shade → Build WebGL (local only)** и подожди около 10 минут
+2. Выбери **Tools → Aster Atelier → Build WebGL (local only)** и подожди около 10 минут
 3. Дважды щёлкни **`start_phone.bat`** в папке проекта. Появится ссылка
 4. Открой эту ссылку на телефоне. Окно на компьютере не закрывай
 
@@ -117,7 +121,7 @@
 
 ![Так выглядят обои: Манато в цветной студии и Итто на звёздном небе](../Manato/wallpaper.jpg)
 
-1. Выбери **Tools → Silk and Shade → Build Windows wallpaper (local only)** и подожди несколько минут
+1. Выбери **Tools → Aster Atelier → Build Windows wallpaper (local only)** и подожди несколько минут
 2. Откроется папка. Запусти в ней **`SilkAndShadeWallpaper-Setup-x64.exe`**
 
 Меню открывается по **Ctrl+Alt+W**. [Подробнее про обои](wallpaper-ru.md)
