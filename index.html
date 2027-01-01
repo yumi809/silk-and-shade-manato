@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
-<title>Silk &amp; Shade</title>
-<meta name="description" content="Pet Wriothesley, Manato and the others: press and hold.">
-<meta property="og:title" content="Silk &amp; Shade: pet Wriothesley, Manato, Zhongli and more">
+<title>Aster Atelier</title>
+<meta name="description" content="Pet Wriothesley, Diluc and the others: press and hold.">
+<meta property="og:title" content="Aster Atelier: pet Wriothesley, Diluc, Zhongli and more">
 <meta property="og:description" content="Headpats, 360° turns, capes to tug. Opens right away, nothing to download.">
 <meta property="og:type" content="website"><meta property="og:url" content="https://yumi809.github.io/silk-and-shade-manato/">
-<meta property="og:image" content="https://yumi809.github.io/silk-and-shade-manato/Wriothesley/poster.jpg">
+<meta property="og:image" content="https://yumi809.github.io/silk-and-shade-genshin/Wriothesley/poster.jpg">
 <link rel="icon" href="Wriothesley/icon.jpg"><link rel="manifest" href="app.webmanifest"><link rel="apple-touch-icon" href="app-192.png">
 <meta name="theme-color" content="#0d1b26">
 <style>
@@ -176,7 +176,7 @@ const t=k=>TEXT[lang][k];
 // Every second picture of m and n may be left out: one film for 60 and for 30. s: old films, for whom nothing newer is there.
 const link=navigator.connection||{},phone=matchMedia('(pointer:coarse)').matches;
 let coded=false,sharp=false,tired='',part='m',wish=query.has('low')?'eco':query.has('high')?'high':{light:'eco',sharp:'high'}[store.get('quality')]||store.get('quality')||'auto',slow=!!link.saveData;
-const choose=()=>phone||wish==='mid'||wish==='eco'?'m':wish==='high'?'l':tired||'l';
+const choose=()=>wish==='mid'||wish==='eco'?'m':wish==='high'?'l':phone&&(!sharp||slow||innerHeight*devicePixelRatio<1280)?'m':tired||'l';
 const film_=canDecode().then(async yes=>{coded=yes&&!query.has('video');sharp=coded&&await canDecode('avc1.640028',1080,1920);part=choose();layers()});
 let heroes=[],hero,set,held=null,busy=0,calls=0;
 const cache=new Map(),WHOLE=[0,0,1,1];
@@ -801,7 +801,7 @@ function lights(){
 function city(){
   const c=$('city'),w=innerWidth,h=innerHeight,side=(w-h*9/16)/2,on=document.body.classList.contains('wall')&&hero?.game==='zzz'&&side>h*.3;c.hidden=!on;
   const key=[on&&hero.id,w,h,devicePixelRatio].join();if(!on||c.dataset.key===key)return;c.dataset.key=key;
-  const k=Math.min(2,devicePixelRatio||1),x=c.getContext('2d'),tint=a=>hero.tint+Math.round(a*255).toString(16).padStart(2,'0');c.width=w*k;c.height=h*k;x.scale(k,k);
+  const k=(devicePixelRatio||1),x=c.getContext('2d'),tint=a=>hero.tint+Math.round(a*255).toString(16).padStart(2,'0');c.width=w*k;c.height=h*k;x.scale(k,k);
   // Dots of a comic print, large at the corner and gone before they reach him.
   const dots=(cx,cy,reach,a)=>{const d=h*.021;x.fillStyle=tint(a);x.beginPath();
     for(let j=0;j*d*.87<h+d;j++)for(let i=0;i*d<w+d;i++){const px=(i+(j%2)/2)*d,py=j*d*.87,r=d*.46*(1-Math.hypot(px-cx,py-cy)/reach);if(r>.4){x.moveTo(px+r,py);x.arc(px,py,r,0,7)}}x.fill()};
@@ -996,7 +996,7 @@ $('lang').onclick=()=>{lang=lang==='ru'?'en':'ru';store.set('lang',lang);bar()};
 // Every game has a repository of its own (one holds 1 GB), but each page shows all of them:
 // the heroes of the neighbours are fetched from the folder next door, and a tab changes the game at once.
 const PLACE='';   // which game this page belongs to; the publisher fills it in
-const HOUSES={gi:'silk-and-shade-genshin',hsr:'silk-and-shade-hsr',zzz:'silk-and-shade-zzz'};
+const HOUSES={gi:'silk-and-shade-genshin'};
 const GAMES={gi:['Genshin','Геншин'],hsr:['Star Rail','Стар Рейл'],zzz:['ZZZ','ZZZ']};
 let game='',games=[];
 const leader=g=>{const own=heroes.filter(h=>h.game===g);return own.find(h=>h.id===store.get('hero-'+g))||own[0]};
@@ -1016,8 +1016,10 @@ async function visit(g){   // the heroes of one game, wherever this page lies
   for(const h of list){h.game=g;h.icon=`${base}${h.id}/icon.jpg`;for(const l of Object.values(h.looks))if(!l.dir.startsWith('../'))l.dir=base+l.dir}
   return list;
 }
+const allowed=new Set(["Wriothesley", "Zhongli", "Childe", "Diluc", "Alhaitham", "Kaveh", "Neuvillette", "Itto", "Flins", "Kaeya", "Ayato", "Baizhu", "Thoma", "NeuvilletteSP", "Ororon", "Ifa", "DilucNight", "Valeriy", "KaeyaSail"]);
 function welcome(list){
-  heroes=['gi','hsr','zzz'].flatMap(g=>[...heroes,...list].filter(h=>h.game===g));
+  list=list.filter(h=>h.game==="gi"&&allowed.has(h.id));
+  heroes=['gi'].flatMap(g=>[...heroes,...list].filter(h=>h.game===g));
   games=Object.keys(HOUSES).filter(g=>heroes.some(h=>h.game===g));
   $('roster').replaceChildren(...heroes.map(h=>{const b=document.createElement('button');b.dataset.id=h.id;b.title=b.ariaLabel=h[lang];b.setAttribute('aria-pressed',hero===h);b.style.backgroundImage=`url(${h.icon||h.id+'/icon.jpg'})`;b.onclick=()=>select(h.id);return b}));
   $('roster').hidden=heroes.length<2;
