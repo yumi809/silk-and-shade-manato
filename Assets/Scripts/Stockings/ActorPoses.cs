@@ -161,6 +161,17 @@ public sealed class ActorPoses : MonoBehaviour
 
     // Breathing and swaying move the shoulders; without this the palms slide
     // through the knees they rest on. Call after the offsets are applied.
+    // The whole hand a little aside, turned as it is (HeadGuard).
+    public void Shift(bool rightArm, Vector3 by)
+    {
+        if (!ready) return;
+        var arm = rightArm ? right : left;
+        Quaternion was = arm.hand.rotation;
+        Vector3 shoulder = arm.upper.position, wrist = arm.hand.position;
+        Reach(arm, wrist + by, arm.fore.position - (shoulder + wrist) * .5f);
+        arm.hand.rotation = was;
+    }
+
     public void HoldKnees(float leftWeight, float rightWeight)
     {
         if (!ready || !Sitting) return;

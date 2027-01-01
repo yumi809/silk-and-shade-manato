@@ -35,6 +35,8 @@ public sealed class ActorLife : MonoBehaviour
     float reactionLeft, flinch, flinchSpeed, tilt, tiltSpeed;
     bool patting;
 
+    HeadGuard guard;
+
     void Awake()
     {
         poses = GetComponent<ActorPoses>();
@@ -61,6 +63,7 @@ public sealed class ActorLife : MonoBehaviour
         if (eyeL) { eyeRestL = eyeL.localRotation; eyeForwardL = eyeL.InverseTransformDirection(Forward); }
         if (eyeR) { eyeRestR = eyeR.localRotation; eyeForwardR = eyeR.InverseTransformDirection(Forward); }
         blinkAt = Random.Range(1.5f, 3.5f);
+        if (head && poses && Forward.sqrMagnitude > .001f) guard = new HeadGuard(transform, head, poses, Forward);
     }
 
     // Body facing from the hip joints (the prefab root may face backwards).
@@ -414,6 +417,7 @@ public sealed class ActorLife : MonoBehaviour
                    Quaternion.AngleAxis(tilt + lean + (Mathf.PerlinNoise(2, time * .3f) - .5f) * 2.6f, forward);
         gaze = Quaternion.Slerp(gaze, want, 1 - Mathf.Exp(-dt * 4.5f));
         neck.rotation = gaze * neck.rotation;
+        if (dt > 0 && guard != null && (armWeight > .002f || guard.Busy)) guard.Apply(dt);
 
         if (eyeL && eyeR)
         {
