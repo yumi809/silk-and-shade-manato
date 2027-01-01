@@ -146,14 +146,16 @@ public class CameraController : MonoBehaviour
     }
 #endif
 
-    static readonly HashSet<string> Gallery = new HashSet<string> { "Wriothesley", "Zhongli", "Childe", "Diluc", "Alhaitham", "Kaveh", "Neuvillette", "Itto", "Flins", "Kaeya", "Ayato", "Baizhu", "Thoma", "NeuvilletteSP", "Ororon", "Ifa", "DilucNight", "Valeriy", "KaeyaSail" };
+    static readonly HashSet<string> Gallery = new HashSet<string> { "Wriothesley", "Zhongli", "Childe", "Diluc", "Alhaitham", "Kaveh", "Neuvillette", "Itto", "Flins", "Kaeya", "Ayato", "Baizhu", "Thoma", "NeuvilletteSP", "Ororon", "Ifa", "DilucNight", "Valeriy", "KaeyaSail", "Phainon", "Mydei", "DanHeng", "Aventurine", "Blade", "Ratio", "JingYuan", "Anaxa", "AventurineWave", "Khaslana", "Argenti", "Boothill", "BladeSP", "DanHengTerra", "Jiaoqiu", "Moze", "Sunday", "Gallagher", "Luocha", "Ashveil", "Caelus", "Sampo", "Gepard", "Welt", "Manato", "Lighter", "Wise", "Lycaon", "Harumasa", "Hugo", "Billy", "Seth", "WiseBeach", "Anton", "Banyue", "BillyStar", "WiseSky" };
     internal static bool InGallery(string id) => Gallery.Contains(id);
 
     internal static string FirstCharacter()
     {
         var data = Resources.Load<TextAsset>("StarRail/Catalog");
         var ids = data ? JsonUtility.FromJson<CatalogIds>(data.text)?.ids : null;
-        return ids == null ? null : System.Array.Find(ids, InGallery);
+        if (ids == null) return null;
+        if (System.Array.IndexOf(ids, "Wriothesley") >= 0) return "Wriothesley";
+        return System.Array.Find(ids, InGallery);
     }
 
     [System.Serializable] sealed class CatalogIds { public string[] ids; }

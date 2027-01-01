@@ -293,7 +293,7 @@ public static class ManatoBake
     }
 
     // Order of the portraits in the roster.
-    public static readonly string[] Order={"Wriothesley","Alhaitham","Itto","Neuvillette","Zhongli","Childe","Kaveh","Diluc","Flins"};
+    public static readonly string[] Order={"Wriothesley","Alhaitham","Itto","Neuvillette","Zhongli","Childe","Kaveh","Diluc","Flins","Manato"};
 
     public static void Bake(string id)
     {
