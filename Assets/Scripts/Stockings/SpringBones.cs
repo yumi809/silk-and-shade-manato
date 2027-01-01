@@ -312,13 +312,23 @@ public sealed class SpringBones : MonoBehaviour
 
     void OnDisable()
     {
-        foreach (var n in nodes) { n.bone.localRotation = n.restLocal; n.ready = false; }
+        foreach (var n in nodes) { n.bone.localRotation = n.restLocal; n.ready = false; n.lastRest = n.impulse = Vector3.zero; }
     }
 
     float lastStep;
 
     void LateUpdate()
     {
+        // Discard stored Verlet velocity after a suspended browser tab.
+        if (Time.unscaledDeltaTime > .2f)
+        {
+            lastStep = 0;
+            foreach (var node in nodes)
+            {
+                node.ready = false;
+                node.lastRest = node.impulse = Vector3.zero;
+            }
+        }
         float dt = Mathf.Min(Time.deltaTime, 1f / 20f);
         if (dt <= 0) return;
 
@@ -527,7 +537,11 @@ public sealed class SpringBones : MonoBehaviour
 #endif
                 // On a seat the cloth rests: drop most of the speed every step,
                 // including the push-backs from the seat and the legs.
-                if (drape) n.lastTip = Vector3.Lerp(n.lastTip, n.tip, round ? Mathf.Lerp(.12f, .7f, edge) : .7f);
+                if (drape)
+                {
+                    float loss = round ? Mathf.Lerp(.12f, .7f, edge) : .7f;
+                    n.lastTip = Vector3.Lerp(n.lastTip, n.tip, 1f - Mathf.Pow(1f - loss, h * 120f));
+                }
             }
             Vector3 dir = n.tip - pivot;
             n.lastRest = rest;
