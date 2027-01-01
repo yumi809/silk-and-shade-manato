@@ -566,6 +566,7 @@ async function change(look){
 async function select(id,look='full'){
   const next=heroes.find(h=>h.id===id)||heroes[0],wear=next.looks[look]||next.looks.full;
   if(hero===next&&set===wear)return;
+  if(hero!==next){taps.length=0;answered=-1e4;lastSay=0;answer=null;say(null)}
   if(hero!==next&&unhug)unhug();
   if(hero===next&&changing)return;
   if(hero===next&&!whirling&&(set.to||[]).includes(look)&&next.looks[look]===wear)return change(look);
@@ -713,6 +714,28 @@ document.addEventListener('contextmenu',e=>e.preventDefault());
 
 // ---- he answers to how he is touched, not only to where ----
 let answer=null,answered=-1e4,began=0,strokes=0;const taps=[];
+// Original friendship lines. Alternate costumes have their own replies.
+const banter={
+ Wriothesley:['Чай в левом ящике. Печенье тоже. Только тише.','Tea is in the left drawer. Biscuits too. Keep it quiet.'],
+ Zhongli:['Два удара… Вы тоже заметили резонанс камня?','Two taps… Did you feel the stone resonate too?'],
+ Childe:['Раз, два… А где третий удар, товарищ?','One, two… Where’s the third strike, comrade?'],
+ Diluc:['На плече перо? Похоже, сокол вернулся.','A feather on my shoulder? My falcon must be back.'],
+ Alhaitham:['Я слышу тебя даже в наушниках.','I can hear you through the earpieces.'],
+ Kaveh:['Тише! Я только что провёл идеальную прямую!','Careful! That line was perfectly straight!'],
+ Neuvillette:['Полагаю, это ходатайство о перерыве?','Shall I take that as a motion for recess?'],
+ Itto:['Ха! Теперь твоя очередь изображать барабан!','Ha! Your turn to be the drum!'],
+ Flins:['Огонёк дрогнул. Видимо, ему тоже щекотно.','The flame flickered. Ticklish too, I see.'],
+ Kaeya:['Ага, отвлекаешь меня. Где вторая рука?','A distraction, eh? Where’s your other hand?'],
+ Ayato:['Дважды постучать и войти. А дверь где?','Knock twice and enter. Where’s the door?'],
+ Baizhu:['Чан Шэн, это тебя зовут?','Changsheng, was that for you?'],
+ Thoma:['Ниточка? Сейчас принесу швейный набор.','Loose thread? I’ll get the sewing kit.'],
+ NeuvilletteSP:['Да, жабо опять сбилось. Благодарю.','Ah, my cravat is crooked again. Thank you.'],
+ Ororon:['Так я проверяю спелость арбузов…','That’s how I check if a melon is ripe…'],
+ Ifa:['Эй, бро, сегодня на осмотре вроде не я!','Hey, bro, I thought I was the vet here!'],
+ DilucNight:['Так стучат свои. Откуда знаешь сигнал?','That’s our secret knock. How did you learn it?'],
+ Valeriy:['Сигнал принят. А что он значит?','Signal received. What does it mean?'],
+ KaeyaSail:['Две склянки? Пора менять вахту!','Two bells? Time to change the watch!']
+};
 function feel(zone){
   const now=performance.now(),long=now-began,kind=KIND(zone);taps.push([kind,now]);while(taps.length>6)taps.shift();
   const quick=taps.filter(([k,at])=>k===kind&&now-at<3000).length,near_=level()>=3,any=(...k)=>k[Math.floor(Math.random()*k.length)];
@@ -725,6 +748,13 @@ function feel(zone){
   else if(kind===6)say_=quick>=4?'angry':long>1200?'shy':null;             // the wings: he goes on hiding for a while
   else if(kind===2)say_=long>2600?any('smile','wink'):quick>=4?'wow':null;
   else if(kind===7)say_=long>3500?any('shy','smile'):null;                 // his hand, held for a while
+  // Preserve triple head taps for the signature gesture.
+  if(!side() && quick===2 && long<800 && now-answered>5000 && banter[hero.id] &&
+     (zone==='head'||/^(cheek|shoulder|chest)[LR]$/.test(zone)||zone==='abs')){
+    say(banter[hero.id][lang==='ru'?0:1],3200);
+    lastSay=now+3400;
+    if(zone!=='head') say_=kind===3?'shy':kind===2?'wink':'wow';
+  }
   if(say_&&!side()&&now-answered>5000&&set.clips.includes(say_)){answer=say_;answered=now;taps.length=0;file(set.dir,say_).catch(()=>{});if(say_==='own'&&hero.own)say(hero.own.said[lang],3800);setTimeout(()=>{if(answer===say_&&!held&&top_&&!pulled&&!led)rest()},1300)}   // soon, not after the whole clip
 }
 
