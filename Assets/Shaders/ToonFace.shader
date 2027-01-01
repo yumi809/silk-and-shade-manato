@@ -402,7 +402,7 @@ Shader "Silk/ToonFace"
                     // collapses both ends of the transition to zero.
                     float4 sdf = SAMPLE_TEXTURE2D(_FaceMapTex, sampler_FaceMapTex, input.faceShadowUV.xy);
                     float distanceToLight = sdf.a - (input.faceShadowUV.z + _FaceMapRotateOffset);
-                    float edge = max(_FaceMapSoftness, min(.055, .65*fwidth(distanceToLight)));
+                    float edge = max(_FaceMapSoftness, clamp(.65*fwidth(distanceToLight), .0001, .055));
                     float faceShadow = smoothstep(-edge, edge, distanceToLight);
                     // The shared face atlas reserves black texels for the eyes and
                     // mouth. Keep their painted contrast even in profile.

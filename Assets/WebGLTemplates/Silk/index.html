@@ -81,7 +81,7 @@
         productName: {{{ JSON.stringify(PRODUCT_NAME) }}},
         productVersion: {{{ JSON.stringify(PRODUCT_VERSION) }}},
         // Phones report 3x and more; past 2.5x the eye sees no difference.
-        devicePixelRatio: Math.min(window.devicePixelRatio || 1, 2.5),
+        devicePixelRatio: window.devicePixelRatio || 1,
         showBanner: (message, type) => { if (type === "error") fail(message); else console.warn(message); }
       }, progress => {
         bar.style.transform = "scaleX(" + progress + ")";

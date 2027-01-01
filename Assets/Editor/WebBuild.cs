@@ -115,7 +115,7 @@ public static class WebBuild
         so.FindProperty("m_MainLightShadowmapResolution").intValue = 1024;
         so.FindProperty("m_SoftShadowsSupported").boolValue = false;
         so.FindProperty("m_AdditionalLightsRenderingMode").intValue = (int)LightRenderingMode.PerVertex;
-        so.FindProperty("m_MSAA").intValue = 2;
+        so.FindProperty("m_MSAA").intValue = 4;
         so.FindProperty("m_ColorGradingLutSize").intValue = 16;
         so.ApplyModifiedPropertiesWithoutUndo();
 

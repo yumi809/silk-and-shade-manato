@@ -306,6 +306,24 @@ public static class ManatoBake
         StageFromModels();
         Directory.CreateDirectory(Generated);Directory.CreateDirectory(Path.GetDirectoryName(Prefab));
         AssetDatabase.Refresh();
+        string textureDir = Root + "Textures";
+        if (Directory.Exists(textureDir))
+        foreach (string file in Directory.GetFiles(textureDir, "*.png"))
+        {
+            string key = Path.GetFileNameWithoutExtension(file).ToLowerInvariant();
+            if (!key.Contains("diffuse") && !key.Contains("albedo") && !key.Contains("face")) continue;
+            var tex = AssetImporter.GetAtPath(file.Replace('\\', '/')) as TextureImporter;
+            if (!tex) continue;
+            tex.textureCompression = TextureImporterCompression.Uncompressed;
+            if (!key.Contains("map"))
+            {
+                tex.mipmapEnabled = true;
+                tex.mipMapBias = -.35f;
+                tex.filterMode = FilterMode.Trilinear;
+                tex.anisoLevel = 8;
+            }
+            if (AssetDatabase.WriteImportSettingsIfDirty(tex.assetPath)) AssetDatabase.ImportAsset(tex.assetPath);
+        }
         foreach(var id in new[]{"Face_LightMap","FaceMap","MetalMap","Body_LightMap","Hair_LightMap","Dress_LightMap"})
         {
             var map=AssetImporter.GetAtPath(Root+"Textures/"+id+".png") as TextureImporter;

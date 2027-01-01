@@ -1113,7 +1113,9 @@ Shader "Silk/ToonBody"
                         if (isMaterial.y) { shininess = _Shininess3; strength = _SpecMulti3; }
                         float specular = pow(NdotH, materialIndex == 1.0 ? _Shininess : shininess);
                         strength = materialIndex == 1.0 ? _SpecMulti : strength;
-                        float mask = lightMap.x * step(1.0 - lightMap.z, specular);
+                        float highlight = specular + lightMap.z - 1.0;
+                        float specWidth = clamp(.5 * fwidth(highlight), .0001, .04);
+                        float mask = lightMap.x * smoothstep(-specWidth, specWidth, highlight);
                         finalSpecular = mask * specular * strength * _SpecularColor * _ES_CharacterMainLightBrightness;
                     }
                 }
