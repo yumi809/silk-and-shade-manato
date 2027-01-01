@@ -20,6 +20,8 @@ Men from Genshin Impact, Honkai: Star Rail and Zenless Zone Zero who breathe, bl
 
 ## Try it in the browser
 
+Use the app icons above the portraits to switch games. The graphics panel offers Auto, Desktop and Mobile layouts. Desktop requires a landscape viewport of at least 1000 × 560 CSS pixels.
+
 The browser gallery plays recorded clips. Double-tap the head, cheek, shoulder or torso for a reply. Three quick head taps trigger the signature gesture when available. Open the wardrobe to switch costumes or toggle a cape on supported outfits.
 
 The separate Unity project runs live animation, facial morphs and mesh-aware wrist correction. Changing a Unity script does not regenerate the published clips.

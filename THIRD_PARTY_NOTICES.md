@@ -19,3 +19,7 @@ The [MIT License](LICENSE) covers the original code and documentation that the a
 - The recordings, wallpapers and pictures in `Docs/Manato`, on the page and in the releases show characters © HoYoverse.
 - `Tools/manato/blender/export_random_play.py` and `RandomPlayImport.cs` are made for the Random Play scene from Open3DLab (CC BY-NC-ND 4.0). The scene itself is not included; without it only the colored backgrounds are available.
 - The menu icons and interface sounds are made by the scripts in `Tools/manato/ui`.
+
+## Gallery navigation
+
+Game icons identify the corresponding HoYoverse galleries. Artwork belongs to the respective rights holders and is excluded from the code license. Sources are the official App Store listings for [Genshin Impact](https://apps.apple.com/app/id1517783697), [Honkai: Star Rail](https://apps.apple.com/app/id1599719154) and [Zenless Zone Zero](https://apps.apple.com/app/id1606356401).
