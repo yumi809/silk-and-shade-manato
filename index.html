@@ -124,6 +124,19 @@ button:focus-visible,a:focus-visible{outline:2px solid #fff;outline-offset:2px}
 .wide:not(.desk) #top{left:8px;transform:none;align-items:flex-start}.wide:not(.desk) #roster{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;scrollbar-width:none;overscroll-behavior:contain;max-width:calc(100vw - 230px)}.wide:not(.desk) #roster::-webkit-scrollbar{display:none}.wide:not(.desk) #roster button{flex:none}
 .wide:not(.desk) :is(#git,#wallp){padding:0 10px}.wide:not(.desk) :is(#git,#wallp) span{display:none}.wide:not(.desk) #uid{right:51px}
 @media(max-height:560px){.wide #tools{top:62px;transform:none;display:grid;grid-template-rows:repeat(4,38px);grid-auto-flow:column}.wide:not(.desk) #uid{right:100px}}
+/* App switcher: artwork from the official App Store listings. */
+#games{display:flex;align-items:center;gap:7px;padding:6px;border-radius:19px;background:rgba(10,18,31,.82);box-shadow:0 4px 18px #0003,inset 0 0 0 1px #ffffff21;backdrop-filter:blur(12px)}
+#games button.app,#games button.all{box-sizing:border-box;justify-content:center;padding:0;width:44px;height:44px;border-radius:13px;overflow:hidden;transition:transform .18s,box-shadow .18s}
+#games .app img{width:100%;height:100%;object-fit:cover}
+#games button.app[aria-pressed=true]{box-shadow:0 0 0 2px #ffda91,0 0 14px #ffc06255}
+#games button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+#games button.all{background:#ffffff12}
+#games button.all svg{width:22px;height:22px}
+@media(hover:hover){#games button:hover{transform:translateY(-2px)}}
+body:not(.desk) #roster,.desk #roster{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;scrollbar-width:none;overscroll-behavior:contain}
+#roster button{flex:none}
+@media(max-height:560px){#games{padding:4px;gap:6px}#games button.app,#games button.all{height:34px;width:34px;border-radius:10px}.wide:not(.desk) #top{top:5px;gap:2px}}
+@media(prefers-reduced-motion:reduce){#games button.app{transition:none}}
 </style>
 </head>
 <body>
@@ -133,7 +146,7 @@ button:focus-visible,a:focus-visible{outline:2px solid #fff;outline-offset:2px}
 <div id="pad"></div>
 <div id="fx"></div>
 <div id="say" role="status"></div>
-<div id="top"><div id="games"></div><nav id="roster"></nav></div>
+<div id="top"><div id="games" role="group"></div><nav id="roster"></nav></div>
 <div id="love"></div>
 <div id="menu" hidden></div>
 <aside id="panel"></aside>
@@ -960,7 +973,7 @@ const SHEET={
   },
   video(){
     const p=copy('idle'),now={l:set.big?'1440p':'1080p',m:'1080p',n:t('q_close'),s:'720p'}[p]+', '+(p==='l'||p!=='s'&&set.near&&!EASE[ease].thin?60:30)+' '+t('fps')+(coded&&show_?` · ${show_.size.join('×')} · ${Math.round(share_*100)}%`:'');
-    return[...WISHES.map(k=>button(t('q_'+k),()=>quality(k),wish===k)),note(t('q_tell')[wish]+' '+t('q_now')+': '+now),button(t('effects'),effects,!calm),...(document.documentElement.requestFullscreen?[button(t('full_'),wholeScreen,!!document.fullscreenElement)]:[])];
+    return[note(lang==='ru'?'Интерфейс · ПК от 1000 × 560 в альбомной ориентации':'Layout · Desktop needs 1000 × 560 landscape'),...layoutButtons(),...WISHES.map(k=>button(t('q_'+k),()=>quality(k),wish===k)),note(t('q_tell')[wish]+' '+t('q_now')+': '+now),button(t('effects'),effects,!calm),...(document.documentElement.requestFullscreen?[button(t('full_'),wholeScreen,!!document.fullscreenElement)]:[])];
   }};
 function choices(g){
   if(SHEET[g])return SHEET[g]();
@@ -1002,7 +1015,7 @@ function bar(){
   document.documentElement.lang=lang;$('uid').firstChild.textContent=t('friend');$('uid').lastChild.textContent='UID '+UID;$('lang').textContent=t('lang');$('lang').ariaLabel=lang==='ru'?'English':'Русский';
   if(!hero)return;
   tools();
-  [...$('games').children].forEach((b,i)=>{if(games[i])b.textContent=GAMES[games[i]][lang==='ru'?1:0];else b.title=b.ariaLabel=t('all')});
+  [...$('games').children].forEach((b,i)=>{if(games[i])b.title=b.ariaLabel=GAMES[games[i]][lang==='ru'?1:0];else b.title=b.ariaLabel=t('all')});
   for(const b of $('roster').children)b.title=b.ariaLabel=heroes.find(h=>h.id===b.dataset.id)[lang];
   if(document.body.classList.contains('desk')){
     const at=$('panel').scrollTop;$('menu').replaceChildren();$('love').hidden=false;
@@ -1047,8 +1060,15 @@ function allButton(){const b=button('',everybody);b.innerHTML=icon('all');b.clas
 function group(which){
   game=which;$('uid').hidden=which!=='gi';if(HOUSES[which])$('git').href='https://github.com/yumi809/'+HOUSES[which];
   $('games').hidden=heroes.length<2;
-  $('games').replaceChildren(...games.map(g=>button(GAMES[g][lang==='ru'?1:0],()=>{if(g!==game)select(leader(g).id)},g===game)),allButton());
-  for(const b of $('roster').children)b.hidden=games.length>1&&innerHeight>560&&heroes.find(h=>h.id===b.dataset.id).game!==game;
+  $('games').ariaLabel=lang==='ru'?'Выбор игры':'Choose a game';
+  $('games').replaceChildren(...games.map(g=>{
+    const b=button('',()=>{if(g!==game){open('');select(leader(g).id)}},g===game);
+    b.className='app';b.dataset.game=g;b.title=b.ariaLabel=GAMES[g][lang==='ru'?1:0];
+    const image=new Image(100,100);image.alt='';image.src=g+'.jpg';image.draggable=false;
+    image.onerror=()=>{b.textContent=g.toUpperCase()};
+    b.append(image);return b;
+  }),allButton());
+  for(const b of $('roster').children)b.hidden=games.length>1&&heroes.find(h=>h.id===b.dataset.id).game!==game;
   $('roster').scrollTo({left:0});
 }
 async function visit(g){   // the heroes of one game, wherever this page lies
@@ -1072,13 +1092,27 @@ function welcome(list){
 }
 // His words stand under the portraits, however tall that block has become.
 new ResizeObserver(()=>document.documentElement.style.setProperty('--roster',$('top').offsetHeight+10+'px')).observe($('top'));
+let layoutMode=store.get('aster.layout')||'auto';
+function desktopLayout(){
+  const touch=matchMedia('(pointer:coarse)').matches ||
+    (navigator.maxTouchPoints>1 && !matchMedia('(hover:hover)').matches);
+  const room=innerWidth>=1000 && innerHeight>=560 && innerWidth>innerHeight;
+  return room && (layoutMode==='desktop'||(layoutMode==='auto'&&!touch));
+}
+function layoutButtons(){
+  const labels=lang==='ru'?['Авто','ПК','Телефон']:['Auto','Desktop','Mobile'];
+  return ['auto','desktop','mobile'].map((mode,i)=>button(labels[i],()=>{
+    layoutMode=mode;store.set('aster.layout',mode);layout();bar()
+  },layoutMode===mode));
+}
+matchMedia('(pointer:coarse)').addEventListener?.('change',()=>layout());
 function layout(){
   setTimeout(()=>{   // the classes below move him: measured after that
     const r=stage.getBoundingClientRect(),all=$('pad').getBoundingClientRect();his_.w=r.width/nearNow;his_.h=r.height/nearNow;his_.top=r.top-.28*his_.h*(1-nearNow)-panNow;his_.W=all.width;his_.H=all.height;look_(nearNow,panNow)});
   $('stars').replaceChildren();lights();
   document.body.classList.toggle('wide',innerWidth>innerHeight);
   document.body.classList.toggle('full',innerWidth<=innerHeight*9/16);
-  const desk=innerWidth>=1000&&innerHeight>=560;if(document.body.classList.contains('desk')!==desk){document.body.classList.toggle('desk',desk);shown='';bar()}
+  const desk=desktopLayout();if(document.body.classList.contains('desk')!==desk){document.body.classList.toggle('desk',desk);shown='';bar()}
   // A phone taller or narrower than the clip: fill it, crop the sides.
 }
 addEventListener('resize',layout);
