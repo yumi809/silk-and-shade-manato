@@ -169,7 +169,7 @@ void main(){
     gl.uniform4f(place.at, ...view); gl.uniform4f(place.film, x, y, w, h);
     gl.uniform2f(place.d, 1 / pic.width, 1 / pic.height); gl.uniform2f(place.o, view[2] / w / W, view[3] / h / H);
     gl.uniform1f(place.k, more < .85 ? .12 : more > 1.1 ? .22 : .18); gl.uniform1i(place.p, 0);
-    if (left > 0) { gl.uniform1i(place.q, 1); gl.uniform4f(place.r, ...was); gl.uniform1f(place.m, left); }
+    if (left > 0) { gl.uniform1i(place.q, 1); gl.uniform4f(place.r, ...was); gl.uniform1f(place.m, left * left * (3 - 2 * left)); }
     gl.drawArrays(gl.TRIANGLES, 0, 3); drawnAt = now;
     if (fadeFor) later();
   }
