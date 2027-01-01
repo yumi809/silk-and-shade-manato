@@ -15,7 +15,7 @@ public sealed class SilkFabricPreview : EditorWindow
     Color32[] fabric, pixels;
     string dimensions;
 
-    [MenuItem("Tools/Silk and Shade/Fabric Preview")]
+    [MenuItem("Tools/Aster Atelier/Fabric Preview")]
     static void Open()
     {
         var window = GetWindow<SilkFabricPreview>("Fabric Preview");
@@ -32,7 +32,7 @@ public sealed class SilkFabricPreview : EditorWindow
     void OnGUI()
     {
         GUILayout.Space(8);
-        EditorGUILayout.LabelField("Silk and Shade   /   Fabric Preview", EditorStyles.boldLabel);
+        EditorGUILayout.LabelField("Aster Atelier   /   Fabric Preview", EditorStyles.boldLabel);
         EditorGUI.BeginChangeCheck();
         EditorGUILayout.BeginHorizontal();
         seed = EditorGUILayout.IntField("Seed", seed);

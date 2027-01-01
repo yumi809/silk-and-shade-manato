@@ -146,18 +146,21 @@ public class CameraController : MonoBehaviour
     }
 #endif
 
+    static readonly HashSet<string> Gallery = new HashSet<string> { "Wriothesley", "Zhongli", "Childe", "Diluc", "Alhaitham", "Kaveh", "Neuvillette", "Itto", "Flins", "Kaeya", "Ayato", "Baizhu", "Thoma", "NeuvilletteSP", "Ororon", "Ifa", "DilucNight", "Valeriy", "KaeyaSail" };
+    internal static bool InGallery(string id) => Gallery.Contains(id);
+
     internal static string FirstCharacter()
     {
         var data = Resources.Load<TextAsset>("StarRail/Catalog");
         var ids = data ? JsonUtility.FromJson<CatalogIds>(data.text)?.ids : null;
-        return ids != null && ids.Length > 0 ? ids[0] : null;
+        return ids == null ? null : System.Array.Find(ids, InGallery);
     }
 
     [System.Serializable] sealed class CatalogIds { public string[] ids; }
 
     internal void SelectCharacter(string id)
     {
-        if (switching || id == currentCharacter) return;
+        if (!InGallery(id) || switching || id == currentCharacter) return;
         CancelPointer();
         StartCoroutine(SwitchCharacter(id));
     }

@@ -11,10 +11,10 @@ internal static class ViewerActorBundles
 
     // Resources includes all prefabs even if they are only loaded on a later click.
     // Stage just the generated prefabs outside Resources, preserving their GUIDs.
-    [MenuItem("Tools/Silk and Shade/Build local showcase WebGL")]
+    [MenuItem("Tools/Aster Atelier/Build local showcase WebGL")]
     public static void BuildWeb() => Build("Build/ShowcaseWeb");
 
-    [MenuItem("Tools/Silk and Shade/Build Pages showcase WebGL")]
+    [MenuItem("Tools/Aster Atelier/Build Pages showcase WebGL")]
     public static void BuildPages() => Build("Build/StockingsWeb");
 
     static void Build(string output)

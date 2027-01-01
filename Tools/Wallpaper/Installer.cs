@@ -14,7 +14,7 @@ namespace SilkWallpaperSetup
 {
     internal static class Installer
     {
-        internal const string Product="Silk & Shade Wallpaper";
+        internal const string Product="Aster Atelier Wallpaper";
         internal const string Folder="SilkAndShadeWallpaper";
         internal const string ProductId="SilkAndShadeWallpaper";
         internal const string Mark=".silk-wallpaper-install";
@@ -23,8 +23,8 @@ namespace SilkWallpaperSetup
         internal const string RunPath=@"Software\Microsoft\Windows\CurrentVersion\Run";
         internal const string EventPrefix=@"Local\SilkAndShadeWallpaper.";
         internal static string DefaultRoot {get{return Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),"Programs","Silk",Folder);}}
-        internal static string StartMenu {get{return Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.Programs),"Silk","Silk & Shade Wallpaper.lnk");}}
-        internal static string DesktopLink {get{return Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.DesktopDirectory),"Silk & Shade Wallpaper.lnk");}}
+        internal static string StartMenu {get{return Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.Programs),"Silk","Aster Atelier Wallpaper.lnk");}}
+        internal static string DesktopLink {get{return Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.DesktopDirectory),"Aster Atelier Wallpaper.lnk");}}
         static string Quote(string s){return "\""+s.Replace("\"","")+"\"";}
         static string Arg(string[] a,string key){int i=Array.IndexOf(a,key);return i>=0&&i+1<a.Length?a[i+1]:null;}
 
@@ -341,7 +341,7 @@ namespace SilkWallpaperSetup
                 MaximizeBox=false;MinimizeBox=false;BackColor=Color.FromArgb(246,247,251);
                 Icon=Icon.ExtractAssociatedIcon(Application.ExecutablePath);
                 var head=new Panel{Dock=DockStyle.Top,Height=105,BackColor=Color.FromArgb(43,32,65)};
-                head.Controls.Add(new Label{Text="Silk & Shade",UseMnemonic=false,Font=new Font("Segoe UI",22,FontStyle.Bold),ForeColor=Color.White,AutoSize=true,Location=new Point(23,15)});
+                head.Controls.Add(new Label{Text="Aster Atelier",UseMnemonic=false,Font=new Font("Segoe UI",22,FontStyle.Bold),ForeColor=Color.White,AutoSize=true,Location=new Point(23,15)});
                 head.Controls.Add(new Label{Text="Live wallpaper  ·  Windows x64  ·  v1.0",Font=new Font("Segoe UI",10),ForeColor=Color.FromArgb(220,213,240),AutoSize=true,Location=new Point(27,62)});
                 Controls.Add(head);
                 Controls.Add(new Label{Text="Install to",AutoSize=true,Location=new Point(25,123)});

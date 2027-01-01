@@ -172,7 +172,7 @@ public static class YaeMikoBake
         AssetDatabase.CreateAsset(mesh,path);return mesh;
     }
 
-    [MenuItem("Tools/Silk and Shade/Bake local Yae Miko")]
+    [MenuItem("Tools/Aster Atelier/Bake local Yae Miko")]
     public static void Run()
     {
         Directory.CreateDirectory(Generated);Directory.CreateDirectory(Path.GetDirectoryName(Prefab));

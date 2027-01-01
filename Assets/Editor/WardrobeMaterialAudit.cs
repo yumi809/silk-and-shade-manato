@@ -17,7 +17,7 @@ public static class WardrobeMaterialAudit
         Debug.Log($"MAP {material.name} {slot} = {path} sRGB={color}");
     }
 
-    [MenuItem("Tools/Silk and Shade/Audit character maps")]
+    [MenuItem("Tools/Aster Atelier/Audit character maps")]
     public static void Run()
     {
         foreach (var id in new[] { "YaeMiko", "HuangQuan", "JinLiu" })

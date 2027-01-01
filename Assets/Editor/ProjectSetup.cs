@@ -14,7 +14,7 @@ static class ProjectSetup
     const string PipelinePath = Folder + "/SilkAndShade_URP.asset";
     const string RendererPath = Folder + "/SilkAndShade_URP_Renderer.asset";
 
-    [MenuItem("Tools/Silk and Shade/Setup project (Actor layer, URP)")]
+    [MenuItem("Tools/Aster Atelier/Setup project (Actor layer, URP)")]
     public static void Run()
     {
         AddLayer("Actor");

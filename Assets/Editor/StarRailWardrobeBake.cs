@@ -13,7 +13,7 @@ public static class StarRailWardrobeBake
     const string Generated = Root + "Generated/";
     static readonly string[] Ids = { "HuangQuan", "JinLiu" };
 
-    [MenuItem("Tools/Silk and Shade/Bake local Star Rail wardrobe")]
+    [MenuItem("Tools/Aster Atelier/Bake local Star Rail wardrobe")]
     public static void Run()
     {
         if (!Directory.Exists(Root)) throw new InvalidOperationException("Import the local Star Rail resources first.");
@@ -191,7 +191,7 @@ public static class StarRailWardrobeBake
         finally { UnityEngine.Object.DestroyImmediate(root); }
     }
 
-    [MenuItem("Tools/Silk and Shade/Validate local Star Rail wardrobe")]
+    [MenuItem("Tools/Aster Atelier/Validate local Star Rail wardrobe")]
     public static void Validate()
     {
         foreach (string id in Ids)

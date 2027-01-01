@@ -15,7 +15,7 @@ public static class ActorPreviewScene
     const string Shot = "work/screens/actor_preview.png";
     public static string Id = "Manato";
 
-    [MenuItem("Tools/Silk and Shade/Build actor preview scene (Manato)")]
+    [MenuItem("Tools/Aster Atelier/Build actor preview scene (Manato)")]
     public static void Build()
     {
         var prefab = Resources.Load<GameObject>("StarRail/Adapted/" + Id);
@@ -101,7 +101,7 @@ public static class ActorPreviewScene
     }
 
     // Round roster portrait: face close-up on a transparent background.
-    [MenuItem("Tools/Silk and Shade/Capture roster portrait (Manato)")]
+    [MenuItem("Tools/Aster Atelier/Capture roster portrait (Manato)")]
     public static void CapturePortrait()
     {
         if (!Camera.main || !Camera.main.GetComponent<ActorPreviewOrbit>()) Build();
@@ -136,7 +136,7 @@ public static class ActorPreviewScene
     public static void ShotAll() { foreach (var id in ManatoBake.Order) { if (!Resources.Load<GameObject>("StarRail/Adapted/" + id)) continue; Id = id; Build(); } Id = "Manato"; }
 
     // A portrait for every baked character that has none yet.
-    [MenuItem("Tools/Silk and Shade/Capture missing portraits")]
+    [MenuItem("Tools/Aster Atelier/Capture missing portraits")]
     public static void CaptureMissing()
     {
         foreach (var id in ManatoBake.Order)

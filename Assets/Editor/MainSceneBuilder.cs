@@ -19,7 +19,7 @@ public static class MainSceneBuilder
     const string ScenePath = "Assets/Scenes/Main.unity";
     const string Settings = "Assets/Settings/";
 
-    [MenuItem("Tools/Silk and Shade/Build Main scene (host mode)")]
+    [MenuItem("Tools/Aster Atelier/Build Main scene (host mode)")]
     public static void Build()
     {
         var scene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);

@@ -15,7 +15,7 @@ namespace SilkWallpaper
     {
         internal const string Prefix=@"Local\SilkAndShadeWallpaper.";
         internal const string RunName="SilkAndShadeWallpaper";
-        internal const string Product="Silk & Shade Wallpaper";
+        internal const string Product="Aster Atelier Wallpaper";
         internal static string ConfigRoot {get{return Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),"Silk","SilkAndShadeWallpaper");}}
         internal static string GetArg(string[] args,string name)
         {int i=Array.IndexOf(args,name);return i>=0&&i+1<args.Length?args[i+1]:null;}

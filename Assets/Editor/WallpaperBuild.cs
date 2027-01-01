@@ -13,7 +13,7 @@ public static class WallpaperBuild
 
     // One click: the player, then the installer in Build/Wallpaper.
     // It holds the character model, so it is for your own computer only.
-    [MenuItem("Tools/Silk and Shade/Build Windows wallpaper (local only)")]
+    [MenuItem("Tools/Aster Atelier/Build Windows wallpaper (local only)")]
     static void BuildInstaller()
     {
         var settings = Unsupported.GetSerializedAssetInterfaceSingleton("PlayerSettings");
@@ -35,7 +35,7 @@ public static class WallpaperBuild
             AssetDatabase.SaveAssets();
             if (copied) AssetDatabase.DeleteAsset(icon);
         }
-        EditorUtility.DisplayProgressBar("Silk and Shade", "Packing the installer", .9f);
+        EditorUtility.DisplayProgressBar("Aster Atelier", "Packing the installer", .9f);
         try
         {
             var start = new System.Diagnostics.ProcessStartInfo("powershell.exe",

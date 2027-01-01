@@ -262,7 +262,7 @@ public static class ManatoBake
         AssetDatabase.CreateAsset(mesh,path);return mesh;
     }
 
-    [MenuItem("Tools/Silk and Shade/Bake local characters")]
+    [MenuItem("Tools/Aster Atelier/Bake local characters")]
     static void BakeAll()
     {
         if (!UnityEditor.SceneManagement.EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo()) return;
@@ -293,7 +293,7 @@ public static class ManatoBake
     }
 
     // Order of the portraits in the roster.
-    public static readonly string[] Order={"Manato","Wriothesley","Alhaitham","Itto","Neuvillette","Zhongli","Childe","Kaveh","Diluc","Flins"};
+    public static readonly string[] Order={"Wriothesley","Alhaitham","Itto","Neuvillette","Zhongli","Childe","Kaveh","Diluc","Flins"};
 
     public static void Bake(string id)
     {
@@ -691,7 +691,7 @@ public static class ManatoBake
         Debug.Log("MANATO_GRID vertices="+mesh.vertexCount+" cloth="+chart.Count(v=>Mathf.Abs(v.w)==1));
     }
 
-    [MenuItem("Tools/Silk and Shade/Validate local Manato")]
+    [MenuItem("Tools/Aster Atelier/Validate local Manato")]
     public static void Validate()
     {
         var prefab=AssetDatabase.LoadAssetAtPath<GameObject>(Prefab);

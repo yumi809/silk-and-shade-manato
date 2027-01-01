@@ -19,10 +19,10 @@ internal sealed class CharacterRosterPanel : IDisposable
         var data=Resources.Load<TextAsset>("StarRail/Catalog");
         var catalog=data?JsonUtility.FromJson<Catalog>(data.text):null;
         var entries = new System.Collections.Generic.List<string>();
-        if (controller.HasDefaultActor) entries.Add("Keqing");
-        if (catalog?.ids != null) entries.AddRange(catalog.ids);
+        if (catalog?.ids != null) entries.AddRange(Array.FindAll(catalog.ids, CameraController.InGallery));
         foreach (var id in controller.Exhibits.Keys)
         {
+            if (!CameraController.InGallery(id)) continue;
             if (entries.Contains(id)) throw new InvalidOperationException("Duplicate character ID: " + id);
             entries.Add(id);
         }

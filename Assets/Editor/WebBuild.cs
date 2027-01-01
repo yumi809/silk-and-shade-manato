@@ -11,7 +11,7 @@ using UnityEngine.Rendering.Universal;
 // network only and never published. Output: Builds/webgl.
 public static class WebBuild
 {
-    [MenuItem("Tools/Silk and Shade/Build WebGL (local only)")]
+    [MenuItem("Tools/Aster Atelier/Build WebGL (local only)")]
     public static void Build()
     {
         string output = Path.GetFullPath(Path.Combine(Application.dataPath, "../Builds/webgl"));

@@ -1,4 +1,4 @@
-# Silk & Shade
+# Aster Atelier
 
 **English** · [Русский](Docs/Readme/ru.md)
 
@@ -72,7 +72,7 @@ This gives you the full version with a live 3D model, for Manato and the nine Ge
 3. **Prepare the model.** Drop `狛野真斗.pmx` onto `prepare_model.bat` and wait for **Done!**
 4. **Start it.** Add the folder in Unity Hub and open it, then:
    - **Tools → Stockings → Create wardrobe presets**
-   - **Tools → Silk and Shade → Bake local characters**
+   - **Tools → Aster Atelier → Bake local characters**
    - **▶ Play**
 
 <details>
@@ -82,7 +82,7 @@ This gives you the full version with a live 3D model, for Manato and the nine Ge
 
 1. Download the model you want from [the official list](https://www.bilibili.com/opus/710903150226178054) and unpack it
 2. Drop its `.pmx` onto `prepare_model.bat`. Keep the file name, the character is recognized by it
-3. In Unity run **Tools → Silk and Shade → Bake local characters** again
+3. In Unity run **Tools → Aster Atelier → Bake local characters** again
 
 | Character | File | Character | File |
 |---|---|---|---|
@@ -100,7 +100,7 @@ This gives you the full version with a live 3D model, for Manato and the nine Ge
 The phone and the computer must be on the same Wi-Fi.
 
 1. Add the **WebGL Build Support** module in Unity Hub → Installs → Add modules
-2. Run **Tools → Silk and Shade → Build WebGL (local only)** and wait about 10 minutes
+2. Run **Tools → Aster Atelier → Build WebGL (local only)** and wait about 10 minutes
 3. Double-click `start_phone.bat` and open the link it shows on your phone
 
 Do not put this build on the internet: the model is inside.
