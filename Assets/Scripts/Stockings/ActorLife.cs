@@ -78,7 +78,7 @@ public sealed class ActorLife : MonoBehaviour
         if (springs) springs.FlickEars(kind == Reaction.Pat ? .5f : kind == Reaction.Poke ? .9f : .7f);
         reaction = kind;
         reactionLeft = kind == Reaction.Poke ? .7f : kind == Reaction.Pat ? 2.2f : 2.6f;
-        if (kind != Reaction.Pat) flinchSpeed -= kind == Reaction.Poke ? 40 : 70;
+        if (kind != Reaction.Pat) flinchSpeed = Mathf.Max(-85f, flinchSpeed - (kind == Reaction.Poke ? 40f : 70f));
     }
 
     // Head pat: the pointer must land on the head.
@@ -321,6 +321,12 @@ public sealed class ActorLife : MonoBehaviour
         {
             // After a cheek poke: an embarrassed little smile.
             cheekLeft -= dt;
+            float blush = .65f * Mathf.SmoothStep(0f, 1f, cheekLeft / .8f);
+            Set("照れ", blush);
+            Set("赤面", blush);
+            Set("Blush", blush);
+            Set("blush", blush);
+            if (cheekLeft > 1.55f) Set("じと目", .38f);
             if (cheekLeft < 1.5f) { Set("困る", .7f); Set("笑い", .45f); Set("口角上げ", .4f); }
         }
         else Express(Expression);

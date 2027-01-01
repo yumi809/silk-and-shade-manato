@@ -892,27 +892,8 @@ internal sealed partial class WardrobePanel : IDisposable
                 if (Outfit.Coat) Living?.Dressing("Warm again.", "Так теплее.", false);
                 else Living?.Dressing("Yeah, it was getting hot.", "Да, жарковато стало.", false);
             }),
-            ButtonAt(play, "背心", 214, 118, 184, 48, () =>
-            {
-                Outfit.SetTank(!Outfit.Tank);
-                if (Outfit.Tank) Living?.Dressing("Seen enough?", "Насмотрелся?", false);
-                else Living?.Dressing("H-hey, don't stare...", "Э-эй, не пялься...", true);
-            }),
-            ButtonAt(play, "长裤", 22, 174, 184, 48, () =>
-            {
-                Outfit.SetLong(!Outfit.Long);
-                if (Outfit.Long) Living?.Dressing("Back to normal.", "Вот, как обычно.", false);
-                else Living?.Dressing("Shorts? Good for a run.", "Шорты? Для пробежки самое то.", false);
-            }),
         };
-        ButtonAt(play, "全部穿上", 214, 174, 184, 48, () =>
-        {
-            if (Outfit.Dressed) return;
-            Outfit.DressUp();
-            Living?.Dressing("All set.", "Всё, я готов.", false);
-        });
         foreach (var b in layerButtons) b.onClick.AddListener(RefreshPoses);
-        play.Find("全部穿上").GetComponent<Button>().onClick.AddListener(RefreshPoses);
         gamesLabel = Box(play, "Games label", 22, 230, 300, 36);
         Label(gamesLabel, "一起玩", 18, TextAnchor.MiddleLeft);
         for (int i = 0; i < ActorLife.GameKeys.Length; i++)
@@ -950,26 +931,18 @@ internal sealed partial class WardrobePanel : IDisposable
         // no tail button without a tail.
         play.Find("Clothes label").gameObject.SetActive(Outfit);
         layerButtons[0].gameObject.SetActive(Outfit);
-        PlaceGames(!Outfit ? 154 : Outfit.HasLayers ? 0 : 56);
+        PlaceGames(!Outfit ? 154 : 56);
         var tail = play.Find("摇尾巴");
         var springs = alternate ? alternate.GetComponent<SpringBones>() : null;
         if (tail) tail.gameObject.SetActive(springs && springs.HasTail);
         if (!Outfit)
         {
-            layerButtons[1].gameObject.SetActive(false);
-            layerButtons[2].gameObject.SetActive(false);
-            play.Find("全部穿上").gameObject.SetActive(false);
             return;
         }
         // A cape or a coat over finished clothes is one layer; Manato has three.
         bool all = Outfit.HasLayers;
-        layerButtons[1].gameObject.SetActive(all);
-        layerButtons[2].gameObject.SetActive(all);
-        play.Find("全部穿上").gameObject.SetActive(all);
         Loc.Bind(layerButtons[0].GetComponentInChildren<Text>(true), () => Loc.T(all ? "外套" : "披风"));
         Select(layerButtons[0], Outfit.Coat);
-        Select(layerButtons[1], Outfit.Tank);
-        Select(layerButtons[2], Outfit.Long);
     }
 
     public void Refresh()
